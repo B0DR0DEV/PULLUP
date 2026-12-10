@@ -16,12 +16,14 @@ jobs:
           java-version: '17'
       - name: Set up Android SDK
         uses: android-actions/setup-android@v4
-        with:
-          packages: ''
+      - name: Rebuild and verify source archive
+        run: |
+          cat PULLUP.part00 PULLUP.part01 PULLUP.part02 PULLUP.part03 PULLUP.part04 PULLUP.part05 PULLUP.part06 PULLUP.part07 PULLUP.part08 PULLUP.part09a PULLUP.part09b PULLUP.part09c PULLUP.part10 PULLUP.part11a PULLUP.part11b PULLUP.part11c > project.b64
+          base64 --decode project.b64 > PULLUP-Android-Project.zip
+          unzip -t PULLUP-Android-Project.zip
+          unzip -q PULLUP-Android-Project.zip -d project
       - name: Install Android platform
         run: sdkmanager --install "platforms;android-35" "build-tools;35.0.0" "platform-tools"
-      - name: Unpack Android project
-        run: unzip -q PULLUP-Android-Project.zip -d project
       - uses: gradle/actions/setup-gradle@v4
         with:
           gradle-version: '8.9'

@@ -1,3 +1,5 @@
-# PULLUP
+# PULLUP Android
 
-Android pull-up journal and screen-time companion. Source project is stored in `PULLUP-Android-Project.zip`; GitHub Actions unpacks it and builds a debug APK.
+Android project archive is stored as ordered Base64 parts so GitHub Actions can reconstruct and verify it before building.
+
+The `Build PULLUP APK` workflow compiles the debug APK and publishes it as the `PULLUP-debug-apk` artifact.
